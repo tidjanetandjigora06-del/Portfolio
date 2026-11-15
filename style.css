@@ -1,0 +1,96 @@
+:root { --fond:#f7f7f7; --encre:#000; --gris:#555; --trait:#1a1a1a; }
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin:0; padding-left:66px; background:var(--fond); color:var(--encre);
+  font-family:'Jost',Arial,sans-serif; font-size:17px; line-height:1.6; }
+a { color:inherit; }
+:focus-visible { outline:2px solid var(--encre); outline-offset:3px; }
+
+/* Bandeau vertical */
+.bandeau { position:fixed; inset:0 auto 0 0; width:66px; border-right:1px solid var(--trait);
+  background:var(--fond); display:flex; flex-direction:column; align-items:center;
+  justify-content:space-between; padding:30px 0; z-index:5; }
+.bandeau span { writing-mode:vertical-rl; font-family:'Instrument Serif',Georgia,serif; font-style:italic; font-size:22px; }
+.bandeau i { width:26px; height:52px; border:1px solid var(--trait); border-radius:14px; }
+
+nav { display:flex; flex-wrap:wrap; justify-content:flex-end; gap:6px 26px; padding:28px 6vw 0;
+  font-style:italic; font-size:16px; }
+nav a { text-decoration:none; border-bottom:1px solid transparent; }
+nav a:hover { border-color:var(--encre); }
+
+section { padding:70px 6vw; max-width:1400px; }
+h1, h2 { font-family:'Instrument Serif',Georgia,serif; font-weight:400; margin:0;
+  line-height:.86; letter-spacing:-.03em; }
+h1 { font-size:clamp(76px,15vw,220px); }
+h2 { font-size:clamp(56px,9vw,124px); }
+h1 em, h2 em { display:block; font-style:italic; margin-left:.9em; }
+h3 { font-family:'Instrument Serif',Georgia,serif; font-weight:400; font-size:30px; margin:0 0 6px; line-height:1.1; }
+.num { font-family:'Instrument Serif',serif; font-style:italic; font-size:clamp(64px,8vw,110px); line-height:1; }
+p { margin:0 0 14px; }
+.doux { color:var(--gris); }
+.legende { font-style:italic; }
+
+/* Accueil */
+.accueil { min-height:82vh; display:grid; grid-template-columns:1fr auto; align-content:space-between; gap:40px; }
+.accueil .titre { grid-column:1 / -1; }
+.accueil .intro { font-style:italic; text-align:right; max-width:340px; margin-left:auto; grid-column:2; grid-row:1; }
+.accueil .qui { grid-column:1; max-width:520px; }
+.accueil .qui strong { font-family:'Instrument Serif',serif; font-size:32px; font-weight:400; font-style:italic; display:block; }
+.pilule { display:inline-flex; align-items:center; gap:10px; border:1px solid var(--trait); border-radius:30px;
+  padding:12px 28px; text-decoration:none; font-style:italic; transition:background .2s,color .2s; }
+.pilule:hover { background:var(--encre); color:var(--fond); }
+.accueil .acces { align-self:end; grid-column:2; }
+
+/* Rangées d'en-tête de section */
+.entete { display:flex; justify-content:space-between; align-items:flex-start; gap:30px; margin-bottom:46px; }
+.cote { display:grid; grid-template-columns:1fr 1fr; gap:60px; align-items:end; }
+.cadre-photo { position:relative; justify-self:end; max-width:420px; }
+.cadre-photo img { display:block; width:100%; height:auto; }
+.cadre-photo .num { position:absolute; left:-.55em; bottom:-.1em; }
+
+/* Cadres */
+.cadre { border:1px solid var(--trait); padding:26px 28px; }
+.cadre p, .cadre li { font-style:italic; }
+.cadre ul { margin:0; padding-left:20px; }
+.cadre li { margin-bottom:6px; }
+.deux { display:grid; grid-template-columns:repeat(2,1fr); gap:24px; }
+.trois { display:grid; grid-template-columns:repeat(3,1fr); gap:24px; }
+
+/* Projets */
+.projet { border:1px solid var(--trait); padding:26px 28px; display:flex; flex-direction:column; gap:6px; }
+.projet .etat { font-style:italic; color:var(--gris); }
+.projet.avenir { border-style:dashed; }
+.projet .pilule { align-self:flex-start; margin-top:auto; padding:8px 20px; }
+
+/* Parcours */
+.chrono { border-left:1px solid var(--trait); margin:0 0 0 8px; padding:0 0 0 34px; }
+.etape { position:relative; padding-bottom:34px; }
+.etape::before { content:""; position:absolute; left:-41px; top:12px; width:13px; height:13px;
+  border:1px solid var(--trait); border-radius:50%; background:var(--fond); }
+.etape.actuel::before { background:var(--encre); }
+.etape .date { font-style:italic; color:var(--gris); }
+.groupe { font-family:'Instrument Serif',serif; font-style:italic; font-size:28px; margin:10px 0 24px; }
+
+/* Contact */
+.contact .cadre { display:inline-block; min-width:min(100%,380px); margin-top:14px; font-size:19px; }
+.contact .cadre p { margin:8px 0; }
+.contact .cadre a { text-decoration:none; border-bottom:1px solid var(--encre); }
+footer { padding:30px 6vw 40px; border-top:1px solid var(--trait); font-style:italic; }
+
+@media (max-width:900px) {
+  .cote, .deux, .trois { grid-template-columns:1fr; }
+  .cadre-photo { justify-self:start; }
+  .accueil { grid-template-columns:1fr; }
+  .accueil .intro, .accueil .acces { grid-column:1; grid-row:auto; text-align:left; margin-left:0; }
+}
+@media (max-width:640px) {
+  body { padding-left:0; padding-top:52px; font-size:16px; }
+  .bandeau { inset:0 0 auto 0; width:100%; height:52px; flex-direction:row; padding:0 16px; border-right:0; border-bottom:1px solid var(--trait); }
+  .bandeau span { writing-mode:horizontal-tb; font-size:18px; }
+  .bandeau i { width:44px; height:20px; }
+  nav { justify-content:flex-start; }
+  section { padding:50px 22px; }
+  h1 em, h2 em { margin-left:.4em; }
+  .entete { flex-direction:column; gap:10px; }
+}
+@media (prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } .pilule { transition:none; } }
